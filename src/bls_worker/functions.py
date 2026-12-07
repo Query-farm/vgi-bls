@@ -112,7 +112,10 @@ class SurveyArgs(BaseArgs):
             "survey",
             default="",
             pattern=r"^(?:[A-Z]{2})?$",
-            doc="Optional two-letter survey abbreviation; empty requests all surveys or overall popular series.",
+            doc=(
+                "Two-letter code from bls.main.surveys().survey_abbreviation; empty requests all "
+                "surveys or overall popular series."
+            ),
         ),
     ]
 
@@ -126,7 +129,11 @@ class SeriesArgs(BaseArgs):
         Arg(
             0,
             arrow_type=pa.list_(pa.string()),
-            doc="Nonempty unique BLS series identifiers; up to 50 registered or 25 unregistered.",
+            doc=(
+                "Nonempty unique BLS series identifiers; up to 50 registered or 25 unregistered. "
+                "Discover a subset in bls.main.popular_series(survey := ...).series_id; for other "
+                "series use https://www.bls.gov/data/. series() describes already-known ids."
+            ),
         ),
     ]
     start_year: Annotated[int, Arg(1, ge=1000, le=9999, doc="First observation year, inclusive.")]
@@ -167,7 +174,15 @@ class LatestArgs(BaseArgs):
     """A single series for the latest published observation."""
 
     series_id: Annotated[
-        str, Arg(0, pattern=r"^[A-Z0-9_#-]{1,128}$", doc="BLS series identifier, such as LNS14000000.")
+        str,
+        Arg(
+            0,
+            pattern=r"^[A-Z0-9_#-]{1,128}$",
+            doc=(
+                "BLS series identifier, such as LNS14000000. Discover a subset in "
+                "bls.main.popular_series().series_id; find other series at https://www.bls.gov/data/."
+            ),
+        ),
     ]
 
 
@@ -353,7 +368,7 @@ class Surveys(BlsFunction[SurveyArgs]):
     Meta = function_meta(
         "surveys",
         "Discover BLS surveys",
-        "List BLS surveys or request capability flags for a specific survey using the optional survey argument.",
+        ("List BLS surveys or request capability flags for a specific survey using the optional survey argument."),
         SURVEYS,
         "SELECT survey_abbreviation, survey_name FROM bls.main.surveys() ORDER BY survey_abbreviation",
     )

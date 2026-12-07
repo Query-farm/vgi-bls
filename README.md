@@ -84,3 +84,17 @@ make check   # everything CI runs: lint, unit tests, SQL tests, metadata lint
 0BSD, see [LICENSE](LICENSE). Written by [Query.Farm](https://query.farm).
 
 Copyright 2026 Query Farm LLC - https://query.farm
+
+### Discover survey and series identifiers
+
+```sql
+SELECT survey_abbreviation, survey_name FROM bls.main.surveys() ORDER BY survey_abbreviation;
+SELECT series_id FROM bls.main.popular_series(survey := 'CU') ORDER BY series_id;
+SELECT year, period, value FROM bls.main.observations(['LNS14000000'], 2024, 2024) ORDER BY year, period;
+```
+
+`popular_series()` is a subset, not an exhaustive catalog. Use the
+[BLS data tools](https://www.bls.gov/data/) to find other series and the
+[series id formats](https://www.bls.gov/help/hlpforma.htm) to understand their
+components. `series()` requires identifiers you already know and registration;
+it retrieves descriptions rather than searching the entire catalog.
